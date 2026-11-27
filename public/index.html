@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atualizador - Painel</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 16px; }
+    .box { border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+    input { padding: 8px; width: 100%; box-sizing: border-box; margin: 8px 0; }
+    button { padding: 10px 16px; cursor: pointer; }
+    .hidden { display: none; }
+    code { background: #f4f4f4; padding: 2px 6px; }
+  </style>
+</head>
+<body>
+  <h1>Painel (Vercel)</h1>
+  <div id="loginBox" class="box">
+    <h2>Entrar</h2>
+    <p>Senha de acesso:</p>
+    <input type="password" id="senha" placeholder="Senha" />
+    <button onclick="login()">Entrar</button>
+    <p id="msg" style="color:red;"></p>
+  </div>
+
+  <div id="painel" class="box hidden">
+    <h2>Arquivos por tipo de cliente</h2>
+    <p>Coloque os arquivos nas pastas do projeto antes do deploy:</p>
+    <ul>
+      <li><code>/cliente-nfse/</code> — arquivos do tipo Cliente NFSe</li>
+      <li><code>/cliente-padrao/</code> — arquivos do tipo Cliente padrão</li>
+    </ul>
+    <p>Após alterar, faça deploy no Vercel.</p>
+    <h3>Links atuais (exemplo)</h3>
+    <ul>
+      <li><a href="/cliente-nfse/" target="_blank">/cliente-nfse/</a></li>
+      <li><a href="/cliente-padrao/" target="_blank">/cliente-padrao/</a></li>
+    </ul>
+  </div>
+
+  <script>
+    // Senha simples no front (nao e seguranca real, apenas barreira)
+    const ADMIN_SENHA = "admin123";
+    function login() {
+      const s = document.getElementById('senha').value;
+      if (s === ADMIN_SENHA) {
+        document.getElementById('loginBox').classList.add('hidden');
+        document.getElementById('painel').classList.remove('hidden');
+      } else {
+        document.getElementById('msg').textContent = "Senha incorreta.";
+      }
+    }
+  </script>
+</body>
+</html>
