@@ -29,8 +29,8 @@ class Program
             Console.ForegroundColor = ConsoleColor.Yellow;
             Console.WriteLine("  Selecione o tipo de cliente:");
             Console.ResetColor();
-            Console.WriteLine("    [1] Cliente NFSe");
-            Console.WriteLine("    [2] Cliente padrao");
+            Console.WriteLine("    [1] Cliente padrao");
+            Console.WriteLine("    [2] Cliente NFSe");
             Console.WriteLine();
             Console.Write("  Sua escolha (1 ou 2): ");
             string tipo = (Console.ReadLine() ?? "").Trim();
@@ -41,17 +41,17 @@ class Program
 
             if (tipo == "1")
             {
-                pastaRemota = "cliente-nfse";
-                senhaEsperada = SENHA_NFSE;
-                arquivos.Add("setup_nfse_dependencies_tecnoaccount_2.1.84.7853.exe");
+                pastaRemota = "cliente-padrao";
+                senhaEsperada = SENHA_PADRAO;
                 arquivos.Add("Firebird-2.5.9.27139_0_x64.exe");
                 arquivos.Add("Interface Backup 020620251500.exe");
                 arquivos.Add("Interface 1.0 251120261600.exe");
             }
             else if (tipo == "2")
             {
-                pastaRemota = "cliente-padrao";
-                senhaEsperada = SENHA_PADRAO;
+                pastaRemota = "cliente-nfse";
+                senhaEsperada = SENHA_NFSE;
+                arquivos.Add("setup_nfse_dependencies_tecnoaccount_2.1.84.7853.exe");
                 arquivos.Add("Firebird-2.5.9.27139_0_x64.exe");
                 arquivos.Add("Interface Backup 020620251500.exe");
                 arquivos.Add("Interface 1.0 251120261600.exe");
@@ -82,7 +82,33 @@ class Program
             Console.ResetColor();
             foreach (var f in arquivos) Console.WriteLine("    - " + f);
             Console.WriteLine();
-            Console.Write("  Deseja continuar? (S/N) [S]: ");
+            Console.Write("  Deseja criar a pasta C:\\interface\\Utilitarios e baixar arquivos de Utilitarios? (S/N) [N]: ");
+            string confUtil = (Console.ReadLine() ?? "").Trim().ToUpper();
+            bool baixarUtilitarios = (confUtil == "S" || confUtil == "SIM" || confUtil == "Y");
+            List<string> arquivosUtilitarios = new List<string>();
+            if (baixarUtilitarios)
+            {
+                try
+                {
+                    Directory.CreateDirectory(@"C:\interface\Utilitarios");
+                    Console.ForegroundColor = ConsoleColor.Green;
+                    Console.WriteLine("  Pasta C:\\interface\\Utilitarios criada/verificada.");
+                    arquivosUtilitarios.Add("Ibexpert.exe");
+                    arquivosUtilitarios.Add("SetupFBRecovery.exe");
+                    arquivosUtilitarios.Add("teste.txt");
+                    Console.ResetColor();
+                }
+                catch (Exception ex)
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("  Erro ao criar pasta: " + ex.Message);
+                    Console.ResetColor();
+                }
+                // Adicione aqui os nomes dos arquivos que estao em /utilitarios/ no site
+                // arquivosUtilitarios.Add("arquivo1.exe");
+            }
+            Console.WriteLine();
+            Console.Write("  Deseja continuar com a instalacao dos programas? (S/N) [S]: ");
             string conf = (Console.ReadLine() ?? "").Trim().ToUpper();
             if (conf == "N" || conf == "NAO" || conf == "NÃO")
             {
@@ -100,8 +126,6 @@ class Program
             {
                 foreach (var arquivo in arquivos)
                 {
-                    string url = BASE_URL.TrimEnd('/') + "/" + pastaRemota + "/" + Uri.EscapeDataString(arquivo).Replace("%20", "%20");
-                    // Melhor: nao escapar tudo cegamente; mas nomes tem espacos - WebClient.DownloadFile aceita URI string
                     string url2 = BASE_URL.TrimEnd('/') + "/" + pastaRemota + "/" + arquivo.Replace(" ", "%20");
                     string dest = Path.Combine(tempDir, arquivo);
                     Console.WriteLine("Baixando: " + arquivo + " ...");
@@ -115,6 +139,27 @@ class Program
                         Pause();
                         return;
                     }
+                }
+                if (baixarUtilitarios && arquivosUtilitarios.Count > 0)
+                {
+                    foreach (var arquivo in arquivosUtilitarios)
+                    {
+                        string url2 = BASE_URL.TrimEnd('/') + "/" + "utilitarios" + "/" + arquivo.Replace(" ", "%20");
+                        string dest = Path.Combine(@"C:\interface\Utilitarios", arquivo);
+                        Console.WriteLine("Baixando (utilitarios): " + arquivo + " ...");
+                        try
+                        {
+                            wc.DownloadFile(url2, dest);
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine("Erro ao baixar " + arquivo + ": " + ex.Message);
+                        }
+                    }
+                }
+                else if (baixarUtilitarios && arquivosUtilitarios.Count == 0)
+                {
+                    Console.WriteLine("Nenhum arquivo de utilitarios configurado no Launcher.");
                 }
             }
 
