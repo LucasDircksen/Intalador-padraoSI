@@ -99,7 +99,16 @@
       <p>Launcher e pacotes por tipo de cliente</p>
     </div>
 
-    <div class="card" id="painel">
+    <div class="card" id="loginBox">
+      <h2>Entrar</h2>
+      <p class="desc">Digite a senha para acessar.</p>
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" placeholder="Sua senha" autocomplete="off">
+      <button class="btn" type="button" id="btnLogin">Acessar</button>
+      <p class="error" id="msg"></p>
+    </div>
+
+    <div class="card hidden" id="painel">
       <div class="section">
         <div class="section-title">Launcher</div>
         <a class="dl-link" href="/Launcher.exe" download>Baixar Launcher.exe</a>
@@ -116,8 +125,32 @@
   </div>
 
   <script>
-    document.getElementById('loginBox').classList.add('hidden');
-    document.getElementById('painel').classList.remove('hidden');
+    // Hash SHA-256 de "Senha@1010" (nao e seguranca real contra usuario avancado, mas evita texto claro)
+    const HASH_SENHA = "48b6546e7085f1ffcd96fc6652119084283c92fdb3f8c40da9bf45e4e0ef55ca";
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    async function doLogin() {
+      const s = document.getElementById('senha').value;
+      const msg = document.getElementById('msg');
+      msg.textContent = "";
+      try {
+        const h = await sha256Hex(s);
+        if (h === HASH_SENHA) {
+          document.getElementById('loginBox').classList.add('hidden');
+          document.getElementById('painel').classList.remove('hidden');
+        } else {
+          msg.textContent = "Senha incorreta.";
+        }
+      } catch (e) {
+        msg.textContent = "Erro ao verificar senha.";
+      }
+    }
+    document.getElementById('btnLogin').addEventListener('click', doLogin);
+    document.getElementById('senha').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') doLogin();
+    });
   </script>
 </body>
 </html>
