@@ -99,16 +99,7 @@
       <p>Launcher e pacotes por tipo de cliente</p>
     </div>
 
-    <div class="card" id="loginBox">
-      <h2>Entrar</h2>
-      <p class="desc">Digite a senha para acessar.</p>
-      <label for="senha">Senha</label>
-      <input type="password" id="senha" placeholder="Sua senha" autocomplete="off">
-      <button class="btn" type="button" onclick="doLogin()">Acessar</button>
-      <p class="error" id="msg"></p>
-    </div>
-
-    <div class="card hidden" id="painel">
+    <div class="card" id="painel">
       <div class="section">
         <div class="section-title">Launcher</div>
         <a class="dl-link" href="/Launcher.exe" download>Baixar Launcher.exe</a>
@@ -125,19 +116,8 @@
   </div>
 
   <script>
-    const ADMIN_SENHA = "Senha@1010";
-    function doLogin() {
-      var s = document.getElementById('senha').value;
-      if (s === ADMIN_SENHA) {
-        document.getElementById('loginBox').classList.add('hidden');
-        document.getElementById('painel').classList.remove('hidden');
-      } else {
-        document.getElementById('msg').textContent = "Senha incorreta.";
-      }
-    }
-    document.getElementById('senha').addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') doLogin();
-    });
+    document.getElementById('loginBox').classList.add('hidden');
+    document.getElementById('painel').classList.remove('hidden');
   </script>
 </body>
 </html>
