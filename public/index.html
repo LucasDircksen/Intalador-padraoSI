@@ -3,56 +3,218 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atualizador - Painel</title>
+  <title>Painel de Atualização</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 16px; }
-    .box { border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
-    input { padding: 8px; width: 100%; box-sizing: border-box; margin: 8px 0; }
-    button { padding: 10px 16px; cursor: pointer; }
-    .hidden { display: none; }
-    code { background: #f4f4f4; padding: 2px 6px; }
+    :root {
+      --bg: #f0f4f8;
+      --card: #ffffff;
+      --text: #1a2b3c;
+      --muted: #5c6f82;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --success: #059669;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .wrap { width: 100%; max-width: 520px; }
+    .brand {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .brand h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+    .brand p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 32px;
+    }
+    .card h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+    .card .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0 0 24px;
+      line-height: 1.5;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input[type="password"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .msg-err {
+      color: #dc2626;
+      font-size: 0.875rem;
+      margin-top: 12px;
+      min-height: 1.25em;
+    }
+    .hidden { display: none !important; }
+    .section-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 28px 0 12px;
+    }
+    .section-title:first-child { margin-top: 0; }
+    .download-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .download-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 2px 12px rgba(37, 99, 235, 0.12);
+    }
+    .download-card .label { font-weight: 600; }
+    .download-card .hint { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .download-card .arrow { color: var(--accent); font-size: 1.25rem; font-weight: 600; }
+    .list-links { list-style: none; padding: 0; margin: 0; }
+    .list-links li { margin-bottom: 8px; }
+    .list-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .list-links a:hover { text-decoration: underline; }
+    .note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 16px 0 0;
+    }
+    code {
+      font-size: 0.8em;
+      background: #eef2f6;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
   </style>
 </head>
 <body>
-  <h1>Painel (Vercel)</h1>
-  <div id="loginBox" class="box">
-    <h2>Entrar</h2>
-    <p>Senha de acesso:</p>
-    <input type="password" id="senha" placeholder="Senha" />
-    <button onclick="login()">Entrar</button>
-    <p id="msg" style="color:red;"></p>
-  </div>
+  <div class="wrap">
+    <div class="brand">
+      <h1>Painel de Atualização</h1>
+      <p>Download do instalador e links dos pacotes</p>
+    </div>
 
-  <div id="painel" class="box hidden">
-    <h2>Download do Launcher</h2>
-    <p><a href="/Launcher.exe" download>Clique aqui para baixar o Launcher.exe</a></p>
+    <div class="card" id="loginBox">
+      <h2>Acesso restrito</h2>
+      <p class="subtitle">Informe a senha para visualizar o painel.</p>
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" placeholder="Digite a senha" autocomplete="off" />
+      <button class="btn" type="button" onclick="login()">Entrar</button>
+      <p class="msg-err" id="msg"></p>
+    </div>
 
-    <h2>Arquivos por tipo de cliente</h2>
-    <p>Coloque os arquivos nas pastas do projeto antes do deploy:</p>
-    <ul>
-      <li><code>/cliente-nfse/</code> — arquivos do tipo Cliente NFSe</li>
-      <li><code>/cliente-padrao/</code> — arquivos do tipo Cliente padrão</li>
-    </ul>
-    <p>Após alterar, faça deploy no Vercel.</p>
-    <h3>Links atuais (exemplo)</h3>
-    <ul>
-      <li><a href="/cliente-nfse/" target="_blank">/cliente-nfse/</a></li>
-      <li><a href="/cliente-padrao/" target="_blank">/cliente-padrao/</a></li>
-    </ul>
+    <div class="card hidden" id="painel">
+      <p class="section-title">Launcher</p>
+      <a class="download-card" href="/Launcher.exe" download>
+        <div>
+          <div class="label">Baixar Launcher.exe</div>
+          <div class="hint">Executável para download e instalação automática</div>
+        </div>
+        <span class="arrow">↓</span>
+      </a>
+
+      <p class="section-title">Pacotes por tipo de cliente</p>
+      <p class="note">Os arquivos são servidos a partir das pastas abaixo (atualize via deploy no Vercel).</p>
+      <ul class="list-links" style="margin-top: 12px;">
+        <li><a href="/cliente-nfse/" target="_blank" rel="noopener">Cliente NFSe → /cliente-nfse/</a></li>
+        <li><a href="/cliente-padrao/" target="_blank" rel="noopener">Cliente padrão → /cliente-padrao/</a></li>
+      </ul>
+      <p class="note">Após alterar os arquivos, faça um novo deploy.</p>
+    </div>
   </div>
 
   <script>
-    // Senha simples no front (nao e seguranca real, apenas barreira)
-    const ADMIN_SENHA = "admin123";
+    const ADMIN_SENHA = "Senha@1010";
     function login() {
       const s = document.getElementById('senha').value;
       if (s === ADMIN_SENHA) {
         document.getElementById('loginBox').classList.add('hidden');
         document.getElementById('painel').classList.remove('hidden');
       } else {
-        document.getElementById('msg').textContent = "Senha incorreta.";
+        document.getElementById('msg').textContent = "Senha incorreta. Tente novamente.";
       }
     }
+    document.getElementById('senha').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') login();
+    });
   </script>
 </body>
 </html>
